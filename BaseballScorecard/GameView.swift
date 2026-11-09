@@ -42,8 +42,20 @@ struct GameView: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu("Add", systemImage: "plus") {
                     Button("Add Inning") { game.inningCount += 1 }
-                    Button("Add Hitter") {}
-                    Button("Add Pitcher") {}
+                    Button("Add Hitter") {
+                        if showingHome {
+                            game.home.lineup.append(LineupSlot())
+                        } else {
+                            game.away.lineup.append(LineupSlot())
+                        }
+                    }
+                    Button("Add Pitcher") {
+                        if showingHome {
+                            game.home.pitchers.append(PitcherLine())
+                        } else {
+                            game.away.pitchers.append(PitcherLine())
+                        }
+                    }
                 }
                 Button("Game Info") {
                     gameInfoActive = true
