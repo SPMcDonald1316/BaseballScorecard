@@ -30,7 +30,7 @@ struct WelcomeView: View {
                     .font(.largeTitle)
             }
             .buttonStyle(.plain)
-            NavigationLink() {
+            NavigationLink {
                 PastGamesView()
             } label: {
                 Text("Past Games")
