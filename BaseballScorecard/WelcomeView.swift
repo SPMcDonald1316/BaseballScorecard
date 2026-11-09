@@ -31,9 +31,20 @@ struct WelcomeView: View {
             }
             .buttonStyle(.plain)
             NavigationLink {
-                PastGamesView()
+                InProgressGamesView()
             } label: {
-                Text("Past Games")
+                Text("In Progress")
+                    .frame(width: 600, height: 100)
+                    .background(.blue, in: Capsule())
+                    .contentShape(Capsule())
+                    .foregroundStyle(.white)
+                    .font(.largeTitle)
+            }
+            .buttonStyle(.plain)
+            NavigationLink {
+                CompletedGamesView()
+            } label: {
+                Text("Completed Games")
                     .frame(width: 600, height: 100)
                     .background(.blue, in: Capsule())
                     .contentShape(Capsule())
