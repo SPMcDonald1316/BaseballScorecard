@@ -16,19 +16,20 @@ struct LineupColumnView: View {
     var body: some View {
         VStack(spacing: 0) {
             Text("Player")
-                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .frame(height: headerHeight)
-                .background(.black)
+                .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
+                .background(Color.primary)
+                .foregroundStyle(Color(uiColor: .systemBackground))
             ForEach($lineup) { $slot in
                 VStack(spacing: 0) {
                     ForEach($slot.lines) { $line in
                         TextField("", text: $line.name)
                             .frame(height: rowHeight / CGFloat(subRows))
-                            .overlay(Rectangle().stroke(.black, lineWidth: 0.5))
+                            .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                     }
                 }
-                .overlay(Rectangle().stroke(.black, lineWidth: 1.5))
+                .overlay(Rectangle().stroke(.primary, lineWidth: 1.5))
             }
             InnTotalsLabelView(side: rowHeight)
                 .frame(width: nameColumnWidth, height: rowHeight, alignment: .trailing)

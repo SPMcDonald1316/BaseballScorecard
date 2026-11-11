@@ -15,7 +15,7 @@ struct TotalsBoxView: View {
     var body: some View {
         TextField("", value: $stat, format: .number)
             .frame(width: cellWidth, height: cellHeight)
-            .overlay(Rectangle().stroke(.black, lineWidth: 0.5))
+            .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
             .keyboardType(.numberPad)
     }
 }

@@ -19,15 +19,15 @@ struct BattingTotalsView: View {
             HStack(spacing: 0) {
                 Text("Player")
                     .frame(width: nameColumnWidth, height: headerHeight)
-                    .background(.primary)
-                    .foregroundStyle(.secondary)
+                    .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                 ForEach(labels, id: \.self) { label in
                     Text(label)
                         .frame(width: cellWidth, height: headerHeight)
-                        .background(.primary)
-                        .foregroundStyle(.secondary)
+                        .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                 }
             }
+            .background(Color.primary)
+            .foregroundStyle(Color(uiColor: .systemBackground))
             
             ForEach($lineup) { $slot in
                 VStack(spacing: 0) {

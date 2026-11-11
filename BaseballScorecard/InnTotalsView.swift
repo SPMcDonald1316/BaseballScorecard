@@ -12,9 +12,9 @@ struct InnTotalsView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .stroke(.black, lineWidth: 1)
+                .stroke(.primary, lineWidth: 1)
             DiagonalDivider()
-                .stroke(.gray, lineWidth: 0.5)
+                .stroke(.secondary, lineWidth: 0.5)
                 .frame(width: side * 0.7, height: side * 0.7)
                 
         }

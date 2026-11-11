@@ -19,22 +19,22 @@ struct PitchingTotalsView: View {
             HStack(spacing: 0) {
                 Text("Pitcher")
                     .frame(width: nameColumnWidth, height: headerHeight)
-                    .background(.black)
-                    .foregroundStyle(.white)
+                    .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                 ForEach(labels, id: \.self) { label in
                     Text(label)
                         .frame(width: cellWidth, height: headerHeight)
-                        .background(.black)
-                        .foregroundStyle(.white)
+                        .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                 }
             }
+            .background(Color.primary)
+            .foregroundStyle(Color(uiColor: .systemBackground))
             
             VStack(spacing: 0) {
                 ForEach($pitchers) { $pitcher in
                     HStack(spacing: 0) {
                         TextField("", text: $pitcher.name)
                             .frame(width: nameColumnWidth, height: cellHeight)
-                            .overlay(Rectangle().stroke(.black, lineWidth: 0.5))
+                            .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                         IPBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,

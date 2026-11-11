@@ -60,7 +60,7 @@ struct ScorecardView: View {
                             TextField("Team Notes", text: $team.notes, axis: .vertical)
                                 .focused($notesFocused)
                                 .frame(maxWidth: 405 * scale, minHeight: 100, alignment: .topLeading)
-                                .background(.gray.opacity(0.5))
+                                .background(.gray.opacity(0.2))
                                 .contentShape(Rectangle())
                                 .onTapGesture { notesFocused = true }
                         }

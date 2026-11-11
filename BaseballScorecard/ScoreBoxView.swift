@@ -15,9 +15,9 @@ struct ScoreBoxView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .stroke(.black, lineWidth: 1)
+                .stroke(.primary, lineWidth: 1)
             DiamondShape()
-                .stroke(.gray, lineWidth: 0.5)
+                .stroke(.secondary, lineWidth: 0.5)
                 .frame(width: side *  0.6, height: side * 0.6)
             VStack {
                 Spacer()
@@ -25,7 +25,7 @@ struct ScoreBoxView: View {
                     VStack(spacing: side * 0.02) {
                         ForEach(0..<3, id: \.self) { _ in
                             Circle()
-                                .stroke(.gray, lineWidth: 0.5)
+                                .stroke(.secondary, lineWidth: 0.5)
                                 .frame(width: side * 0.1, height: side * 0.1)
                         }
                     }
@@ -33,7 +33,7 @@ struct ScoreBoxView: View {
                     VStack(spacing: side * 0.02) {
                         ForEach(0..<2, id: \.self) { _ in
                             Circle()
-                                .stroke(.gray, lineWidth: 0.5)
+                                .stroke(.secondary, lineWidth: 0.5)
                                 .frame(width: side * 0.1, height: side * 0.1)
                         }
                     }

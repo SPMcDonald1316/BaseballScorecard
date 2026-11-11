@@ -19,8 +19,9 @@ struct ScoringGrid: View {
                 ForEach(1...inningCount, id: \.self) { inning in
                     Text("\(inning)")
                         .frame(width: rowHeight, height: headerHeight)
-                        .background(.black)
-                        .foregroundStyle(.white)
+                        .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
+                        .background(Color.primary)
+                        .foregroundStyle(Color(uiColor: .systemBackground))
                 }
             }
             
