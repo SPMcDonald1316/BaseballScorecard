@@ -19,13 +19,13 @@ struct BattingTotalsView: View {
             HStack(spacing: 0) {
                 Text("Player")
                     .frame(width: nameColumnWidth, height: headerHeight)
-                    .background(.black)
-                    .foregroundStyle(.white)
+                    .background(.primary)
+                    .foregroundStyle(.secondary)
                 ForEach(labels, id: \.self) { label in
                     Text(label)
                         .frame(width: cellWidth, height: headerHeight)
-                        .background(.black)
-                        .foregroundStyle(.white)
+                        .background(.primary)
+                        .foregroundStyle(.secondary)
                 }
             }
             
@@ -36,7 +36,7 @@ struct BattingTotalsView: View {
                             HStack(spacing: 0) {
                                 Text(line.name)
                                     .frame(width: nameColumnWidth, height: cellHeight)
-                                    .overlay(Rectangle().stroke(.black, lineWidth: 0.5))
+                                    .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
                                 TotalsBoxView(
                                     cellHeight: cellHeight,
                                     cellWidth: cellWidth, stat: $line.atbats

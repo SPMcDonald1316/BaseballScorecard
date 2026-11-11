@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct GameView: View {
     @Bindable var game: Game
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) var scenePhase
+    @Environment(\.modelContext) var modelContext
     @State private var confirmingEnd = false
     @State private var gameInfoActive = false
     @State private var showingHome = false
@@ -86,6 +89,15 @@ struct GameView: View {
                 dismiss()
             }
             Button("Cancel", role: .cancel) { }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .background {
+                do {
+                    try modelContext.save()
+                } catch {
+                    print(error.localizedDescription)
+                }
+            }
         }
     }
 }
