@@ -8,16 +8,16 @@
 import SwiftUI
 
 struct IPBoxView: View {
-    // TODO: test typing "6.1" on a real iPad keyboard; getter may rewrite text mid-typing, and the decimal pad may have no return key
     let cellHeight: CGFloat
     let cellWidth: CGFloat
     @Binding var ip: String
     
     var body: some View {
         TextField("", text: $ip)
+            .keyboardType(.numbersAndPunctuation)
+            .multilineTextAlignment(.center)
             .frame(width: cellWidth, height: cellHeight)
             .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
-            .keyboardType(.decimalPad)
     }
 }
 

@@ -16,9 +16,9 @@ struct ScorecardView: View {
     @FocusState private var notesFocused: Bool
     
     var body: some View {
-        GeometryReader { proxy in
+        GeometryReader { geoProxy in
             // scaling to 11in iPad width
-            let scale = proxy.size.width / 834
+            let scale = geoProxy.size.width / 834
             ScrollView {
                 VStack {
                     HStack(spacing: 0) {
@@ -29,7 +29,7 @@ struct ScorecardView: View {
                             headerHeight: headerHeight * scale,
                             nameColumnWidth: nameColumnWidth * scale
                         )
-                        ScrollViewReader { reader in
+                        ScrollViewReader { gridProxy in
                             ScrollView(.horizontal) {
                                 ScoringGrid(
                                     rowCount: team.lineup.count,
@@ -41,7 +41,9 @@ struct ScorecardView: View {
                             }
                             .scrollBounceBehavior(.basedOnSize)
                             .onChange(of: inningCount) {
-                                withAnimation { reader.scrollTo("grid", anchor: .trailing)}
+                                withAnimation {
+                                    gridProxy.scrollTo("grid", anchor: .trailing)
+                                }
                             }
                         }
                     }

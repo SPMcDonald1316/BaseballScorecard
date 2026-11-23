@@ -43,28 +43,28 @@ struct PitchingTotalsView: View {
                         TotalsBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,
-                            stat: $pitcher
-                                .hits)
+                            stat: $pitcher.hits
+                        )
                         TotalsBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,
-                            stat: $pitcher
-                                .runs)
+                            stat: $pitcher.runs
+                        )
                         TotalsBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,
-                            stat: $pitcher
-                                .earnedRuns)
+                            stat: $pitcher.earnedRuns
+                        )
                         TotalsBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,
-                            stat: $pitcher
-                                .walks)
+                            stat: $pitcher.walks
+                        )
                         TotalsBoxView(
                             cellHeight: cellHeight,
                             cellWidth: cellWidth,
-                            stat: $pitcher
-                                .strikeouts)
+                            stat: $pitcher.strikeouts
+                        )
                     }
                 }
             }

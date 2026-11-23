@@ -14,9 +14,10 @@ struct TotalsBoxView: View {
     
     var body: some View {
         TextField("", value: $stat, format: .number)
+            .keyboardType(.numbersAndPunctuation)
+            .multilineTextAlignment(.center)
             .frame(width: cellWidth, height: cellHeight)
             .overlay(Rectangle().stroke(.primary, lineWidth: 0.5))
-            .keyboardType(.numberPad)
     }
 }
 
