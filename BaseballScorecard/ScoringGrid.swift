@@ -6,8 +6,10 @@
 //
 
 import SwiftUI
+import PencilKit
 
 struct ScoringGrid: View {
+    @Binding var drawing: PKDrawing
     let rowCount: Int
     let inningCount: Int
     let rowHeight: CGFloat
@@ -39,9 +41,12 @@ struct ScoringGrid: View {
                 }
             }
         }
+        .overlay {
+            CanvasView(drawing: $drawing)
+        }
     }
 }
 
 #Preview {
-    ScoringGrid(rowCount: 9, inningCount: 9, rowHeight: 90, headerHeight: 30)
+//    ScoringGrid(rowCount: 9, inningCount: 9, rowHeight: 90, headerHeight: 30)
 }

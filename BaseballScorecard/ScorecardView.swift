@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import PencilKit
 
 struct ScorecardView: View {
     @Binding var team: Team
+    @State private var testDrawing = PKDrawing()
     let inningCount: Int
     let rowHeight: CGFloat = 75
     let headerHeight: CGFloat = 25
@@ -32,6 +34,7 @@ struct ScorecardView: View {
                         ScrollViewReader { gridProxy in
                             ScrollView(.horizontal) {
                                 ScoringGrid(
+                                    drawing: $testDrawing,
                                     rowCount: team.lineup.count,
                                     inningCount: inningCount,
                                     rowHeight: rowHeight * scale,
