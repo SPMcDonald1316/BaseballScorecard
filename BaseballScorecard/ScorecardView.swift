@@ -10,7 +10,7 @@ import PencilKit
 
 struct ScorecardView: View {
     @Binding var team: Team
-    @State private var testDrawing = PKDrawing()
+    @State private var drawing = PKDrawing()
     let inningCount: Int
     let rowHeight: CGFloat = 75
     let headerHeight: CGFloat = 25
@@ -34,13 +34,20 @@ struct ScorecardView: View {
                         ScrollViewReader { gridProxy in
                             ScrollView(.horizontal) {
                                 ScoringGrid(
-                                    drawing: $testDrawing,
+                                    drawing: $drawing,
                                     rowCount: team.lineup.count,
                                     inningCount: inningCount,
                                     rowHeight: rowHeight * scale,
                                     headerHeight: headerHeight * scale
                                 )
                                 .id("grid")
+                                .onChange(of: scale) { oldScale, newScale in
+                                    let ratio = newScale / oldScale
+                                    drawing = drawing
+                                        .transformed(
+                                            using: CGAffineTransform(scaleX: ratio, y: ratio)
+                                        )
+                                }
                             }
                             .scrollBounceBehavior(.basedOnSize)
                             .onChange(of: inningCount) {
@@ -80,6 +87,14 @@ struct ScorecardView: View {
                     .padding(.top)
                 }
                 .frame(maxWidth: .infinity)
+                .onAppear {
+                    if let data = team.scoringDrawing {
+                        drawing = PKDrawing.fromDesignData(data, scale: scale)
+                    }
+                }
+                .onChange(of: drawing) {
+                    team.scoringDrawing = drawing.designData(scale: scale)
+                }
             }
         }
     }
