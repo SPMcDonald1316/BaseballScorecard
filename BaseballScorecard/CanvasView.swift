@@ -39,7 +39,9 @@ struct CanvasView: UIViewRepresentable {
         }
         
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            drawing.wrappedValue = canvasView.drawing
+            if drawing.wrappedValue != canvasView.drawing {
+                drawing.wrappedValue = canvasView.drawing
+            }
         }
         
         func canvasViewDidBeginUsingTool(_ canvasView: PKCanvasView) {
