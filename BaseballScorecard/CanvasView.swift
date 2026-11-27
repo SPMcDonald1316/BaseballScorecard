@@ -41,6 +41,12 @@ struct CanvasView: UIViewRepresentable {
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
             drawing.wrappedValue = canvasView.drawing
         }
+        
+        func canvasViewDidBeginUsingTool(_ canvasView: PKCanvasView) {
+            if !canvasView.isFirstResponder {
+                canvasView.becomeFirstResponder()
+            }
+        }
     }
     
     func makeCoordinator() -> Coordinator {
